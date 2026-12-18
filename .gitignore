@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.exe
+*.bin
+*.dll
+*.pak
+*.epk
+*.eix
+*.zip
+*.rar
+*.dmp
+*.log
