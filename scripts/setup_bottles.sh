@@ -187,6 +187,9 @@ if [[ -n "$BEST_PNG" ]]; then
 fi
 
 DESKTOP_FILE="$HOME/Desktop/DejaVu2.desktop"
+APP_DESKTOP_FILE="$HOME/.local/share/applications/DejaVu2.desktop"
+mkdir -p "$HOME/.local/share/applications"
+
 cat > "$DESKTOP_FILE" << EOF
 [Desktop Entry]
 Name=DejaVu2
@@ -199,6 +202,18 @@ Categories=Game;
 StartupNotify=true
 EOF
 chmod +x "$DESKTOP_FILE"
+cp -f "$DESKTOP_FILE" "$APP_DESKTOP_FILE"
+chmod +x "$APP_DESKTOP_FILE"
+update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+
+# If installed from an extracted folder outside Bottles, replace external copy with shortcut
+# so clicking inside that folder never triggers Flatpak XDG Document Portal (.xdp-*) errors
+if [[ -d "$SOURCE_PATH" && "$(realpath "$SOURCE_PATH")" != "$(realpath "$GAME_DIR")" ]]; then
+    find "$SOURCE_PATH" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+    cp -f "$DESKTOP_FILE" "$SOURCE_PATH/DejaVu2.desktop"
+    chmod +x "$SOURCE_PATH/DejaVu2.desktop"
+fi
 
 echo ""
 echo "[DONE / TAMAMLANDI] DejaVu2 is ready! Launch it from the Desktop shortcut (DejaVu2) or Bottles."
+
